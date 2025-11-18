@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nokos Termurah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan gaya dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            transition: background-color 0.3s;
+        }
+        
+        /* Halaman Login */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: white;
+        }
+        
+        .login-form {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 28px;
+        }
+        
+        .login-form p {
+            margin-bottom: 25px;
+            color: #666;
+        }
+        
+        .google-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #4285F4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .google-btn:hover {
+            background-color: #3367D6;
+        }
+        
+        .demo-login {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .demo-login p {
+            margin-bottom: 10px;
+        }
+        
+        /* Halaman Utama */
+        .main-container {
+            display: none;
+            background-color: #f0f0f0;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2d3748, #4a5568);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: #38a169;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #38a169;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            background-color: #e53e3e;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background-color: #c53030;
+        }
+        
+        /* Konten Utama */
+        .main-content {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .welcome-section {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #38a169;
+        }
+        
+        .welcome-section h1 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .welcome-section p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        /* Paket Nokos */
+        .packages-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+        
+        .section-title i {
+            color: #38a169;
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .package-card {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #38a169, #2f855a);
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .package-card.popular {
+            border: 2px solid #38a169;
+            transform: scale(1.05);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background-color: #38a169;
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .package-card h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .package-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e53e3e;
+            margin-bottom: 15px;
+        }
+        
+        .package-features {
+            list-style-type: none;
+            margin-bottom: 20px;
+        }
+        
+        .package-features li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .package-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #38a169;
+            font-weight: bold;
+        }
+        
+        .order-btn {
+            background: linear-gradient(135deg, #38a169, #2f855a);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .order-btn:hover {
+            background: linear-gradient(135deg, #2f855a, #276749);
+            transform: translateY(-2px);
+        }
+        
+        /* Payment Section */
+        .payment-section {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .payment-method {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .payment-method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .payment-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #38a169;
+        }
+        
+        .payment-method h3 {
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        
+        .payment-detail {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 18px;
+            color: #2d3748;
+        }
+        
+        /* Customer Service */
+        .cs-section {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cs-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .cs-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .cs-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cs-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #38a169;
+        }
+        
+        .cs-item h3 {
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        
+        /* Modal Order */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .modal h2 {
+            margin-bottom: 20px;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #718096;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #e53e3e;
+        }
+        
+        .order-form {
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #38a169;
+            box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.2);
+        }
+        
+        .submit-order {
+            background: linear-gradient(135deg, #38a169, #2f855a);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-order:hover {
+            background: linear-gradient(135deg, #2f855a, #276749);
+            transform: translateY(-2px);
+        }
+        
+        /* Notifikasi */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background-color: #38a169;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1100;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods, .cs-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .package-card.popular {
+                transform: none;
+            }
+            
+            .login-form {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Halaman Login -->
+    <div class="login-container" id="loginPage">
+        <div class="login-form">
+            <h2>Nokos Termurah</h2>
+            <p>Login untuk mengakses layanan nokos terbaik</p>
+            <button class="google-btn" id="googleLogin">
+                <i class="fab fa-google"></i>
+                Login dengan Google
+            </button>
+            
+            <div class="demo-login">
+                <p>Untuk demo, gunakan akun Google apa saja</p>
+                <p>Sistem akan otomatis login dengan akun Google Anda</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Halaman Utama -->
+    <div class="main-container" id="mainPage">
+        <header>
+            <div class="logo">
+                <i class="fas fa-wifi"></i>
+                <span>Nokos Termurah</span>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="userDisplay">Selamat Datang!</span>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <section class="welcome-section">
+                <h1>Selamat Datang di Layanan Nokos Termurah</h1>
+                <p>Dapatkan layanan nokos berkualitas dengan harga terbaik di pasaran. Pilih paket yang sesuai dengan kebutuhan Anda dan nikmati koneksi internet yang stabil dan cepat.</p>
+            </section>
+            
+            <section class="packages-section">
+                <h2 class="section-title">
+                    <i class="fas fa-box-open"></i>
+                    Paket Layanan Nokos
+                </h2>
+                <div class="packages-grid">
+                    <div class="package-card">
+                        <h3>Paket Basic</h3>
+                        <div class="package-price">Rp 5.000</div>
+                        <ul class="package-features">
+                            <li>Durasi 1 jam</li>
+                            <li>Koneksi stabil</li>
+                            <li>Support 24/7</li>
+                            <li>Bisa streaming SD</li>
+                        </ul>
+                        <button class="order-btn" data-package="Paket Basic" data-price="5000">
+                            <i class="fas fa-shopping-cart"></i> Pesan Sekarang
+                        </button>
+                    </div>
+                    
+                    <div class="package-card popular">
+                        <div class="popular-badge">POPULAR</div>
+                        <h3>Paket Standard</h3>
+                        <div class="package-price">Rp 10.000</div>
+                        <ul class="package-features">
+                            <li>Durasi 3 jam</li>
+                            <li>Koneksi super cepat</li>
+                            <li>Support 24/7</li>
+                            <li>Bonus 30 menit</li>
+                            <li>Bisa streaming HD</li>
+                        </ul>
+                        <button class="order-btn" data-package="Paket Standard" data-price="10000">
+                            <i class="fas fa-shopping-cart"></i> Pesan Sekarang
+                        </button>
+                    </div>
+                    
+                    <div class="package-card">
+                        <h3>Paket Premium</h3>
+                        <div class="package-price">Rp 20.000</div>
+                        <ul class="package-features">
+                            <li>Durasi 8 jam</li>
+                            <li>Koneksi ultra cepat</li>
+                            <li>Support 24/7</li>
+                            <li>Bonus 2 jam</li>
+                            <li>Akses prioritas</li>
+                            <li>Bisa streaming 4K</li>
+                        </ul>
+                        <button class="order-btn" data-package="Paket Premium" data-price="20000">
+                            <i class="fas fa-shopping-cart"></i> Pesan Sekarang
+                        </button>
+                    </div>
+                    
+                    <div class="package-card">
+                        <h3>Paket VIP</h3>
+                        <div class="package-price">Rp 35.000</div>
+                        <ul class="package-features">
+                            <li>Durasi 24 jam</li>
+                            <li>Koneksi tercepat</li>
+                            <li>Support 24/7</li>
+                            <li>Bonus 6 jam</li>
+                            <li>Akses prioritas maksimal</li>
+                            <li>Garansi uang kembali</li>
+                            <li>Bisa streaming 4K tanpa buffering</li>
+                        </ul>
+                        <button class="order-btn" data-package="Paket VIP" data-price="35000">
+                            <i class="fas fa-shopping-cart"></i> Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="payment-section">
+                <h2 class="section-title">
+                    <i class="fas fa-credit-card"></i>
+                    Metode Pembayaran
+                </h2>
+                <div class="payment-methods">
+                    <div class="payment-method">
+                        <div class="payment-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h3>DANA</h3>
+                        <div class="payment-detail">083129165178</div>
+                        <div>a.n: S/ZH</div>
+                    </div>
+                    
+                    <div class="payment-method">
+                        <div class="payment-icon">
+                            <i class="fab fa-google-wallet"></i>
+                        </div>
+                        <h3>GOPAY</h3>
+                        <div class="payment-detail">085950392510</div>
+                        <div>a.n: L/ST</div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="cs-section">
+                <h2 class="section-title">
+                    <i class="fas fa-headset"></i>
+                    Customer Service
+                </h2>
+                <div class="cs-info">
+                    <div class="cs-item">
+                        <div class="cs-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3>Telepon/WhatsApp</h3>
+                        <div>+6283172916537</div>
+                    </div>
+                    
+                    <div class="cs-item">
+                        <div class="cs-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <div>faizajaj2@gmail.com</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- Modal Order -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2><i class="fas fa-shopping-cart"></i> Pesan Layanan Nokos</h2>
+            <div class="order-form">
+                <div class="form-group">
+                    <label for="selectedPackage">Paket yang dipilih:</label>
+                    <input type="text" id="selectedPackage" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="selectedPrice">Harga:</label>
+                    <input type="text" id="selectedPrice" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="customerName">Nama Lengkap:</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Nomor Telepon:</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email:</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                <button class="submit-order" id="submitOrder">
+                    <i class="fas fa-paper-plane"></i> Konfirmasi Pesanan
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notifikasi -->
+    <div class="notification" id="notification"></div>
+    
+    <script>
+        // Elemen DOM
+        const loginPage = document.getElementById('loginPage');
+        const mainPage = document.getElementById('mainPage');
+        const googleLoginBtn = document.getElementById('googleLogin');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userDisplay = document.getElementById('userDisplay');
+        const userAvatar = document.getElementById('userAvatar');
+        const orderButtons = document.querySelectorAll('.order-btn');
+        const orderModal = document.getElementById('orderModal');
+        const closeModal = document.getElementById('closeModal');
+        const submitOrder = document.getElementById('submitOrder');
+        const selectedPackage = document.getElementById('selectedPackage');
+        const selectedPrice = document.getElementById('selectedPrice');
+        const notification = document.getElementById('notification');
+        
+        // Data pengguna
+        let currentUser = null;
+        
+        // Simulasi login Google
+        googleLoginBtn.addEventListener('click', function() {
+            // Dalam implementasi nyata, ini akan menggunakan Google OAuth
+            // Untuk demo, kita akan menggunakan data dummy
+            const demoUsers = [
+                { name: "Ahmad Fauzi", email: "ahmad.fauzi@gmail.com", initial: "A" },
+                { name: "Siti Zahra", email: "siti.zahra@gmail.com", initial: "S" },
+                { name: "Budi Santoso", email: "budi.santoso@gmail.com", initial: "B" }
+            ];
+            
+            // Pilih user secara acak untuk demo
+            const randomUser = demoUsers[Math.floor(Math.random() * demoUsers.length)];
+            currentUser = randomUser;
+            
+            // Tampilkan halaman utama
+            loginPage.style.display = 'none';
+            mainPage.style.display = 'block';
+            
+            // Update info pengguna
+            userDisplay.textContent = `Halo, ${currentUser.name}!`;
+            userAvatar.textContent = currentUser.initial;
+            
+            // Tampilkan notifikasi
+            showNotification(`Login berhasil! Selamat datang ${currentUser.name}`);
+        });
+        
+        // Logout
+        logoutBtn.addEventListener('click', function() {
+            mainPage.style.display = 'none';
+            loginPage.style.display = 'flex';
+            currentUser = null;
+            
+            // Reset form
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('customerEmail').value = '';
+            
+            showNotification('Anda telah logout');
+        });
+        
+        // Modal order
+        orderButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                if (!currentUser) {
+                    showNotification('Silakan login terlebih dahulu');
+                    return;
+                }
+                
+                const packageName = this.getAttribute('data-package');
+                const packagePrice = this.getAttribute('data-price');
+                
+                selectedPackage.value = packageName;
+                selectedPrice.value = `Rp ${parseInt(packagePrice).toLocaleString('id-ID')}`;
+                
+                // Isi data pengguna secara otomatis
+                document.getElementById('customerName').value = currentUser.name;
+                document.getElementById('customerEmail').value = currentUser.email;
+                
+                orderModal.style.display = 'flex';
+            });
+        });
+        
+        // Tutup modal
+        closeModal.addEventListener('click', function() {
+            orderModal.style.display = 'none';
+        });
+        
+        // Tutup modal saat klik di luar
+        window.addEventListener('click', function(e) {
+            if (e.target === orderModal) {
+                orderModal.style.display = 'none';
+            }
+        });
+        
+        // Submit order
+        submitOrder.addEventListener('click', function() {
+            const customerName = document.getElementById('customerName').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            const customerEmail = document.getElementById('customerEmail').value;
+            
+            if (customerName && customerPhone && customerEmail) {
+                // Simulasi pengiriman data ke server
+                setTimeout(() => {
+                    showNotification(`Terima kasih ${customerName}! Pesanan Anda untuk ${selectedPackage.value} telah diterima. Silakan lakukan pembayaran dan konfirmasi ke CS.`);
+                    
+                    // Reset form
+                    document.getElementById('customerPhone').value = '';
+                    
+                    orderModal.style.display = 'none';
+                }, 1000);
+            } else {
+                showNotification('Harap lengkapi semua data!', 'error');
+            }
+        });
+        
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.style.display = 'block';
+            notification.style.backgroundColor = type === 'error' ? '#e53e3e' : '#38a169';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Animasi untuk card packages saat scroll
+        window.addEventListener('scroll', function() {
+            const cards = document.querySelectorAll('.package-card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (cardTop < windowHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        // Inisialisasi animasi
+        document.querySelectorAll('.package-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s, transform 0.5s';
+        });
+        
+        // Trigger scroll event setelah halaman dimuat
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
